@@ -1,0 +1,13 @@
+"gotyouboss"
+{
+	"base"			"sandbox"
+	"title"			"GotYouBoss"
+	"version"		"1.0"
+	"category"		"pvp"
+	"menusystem"	"1"
+	"maps"			""
+
+	"settings"
+	{
+	}
+}
