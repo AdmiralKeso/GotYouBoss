@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item menu wireframe</title>
+<style>
+/* Low-fi wireframe (grey on purpose). Stage = 1920x1080, scaled. Only the tier colours are real. */
+:root { --t1: rgb(70,200,90); --t2: rgb(60,140,255); --t3: rgb(175,95,240); --t4: rgb(245,190,40); }
+html, body { margin: 0; background: #1a1a1a; }
+body { padding: 16px; font-family: Arial, Helvetica, sans-serif; color: #ddd; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.bar span { color: #999; }
+.bar button { background: #3a3a3a; color: #eee; border: 1px solid #666; padding: 6px 9px; cursor: pointer; border-radius: 3px; }
+.bar button.on { background: #ddd; color: #111; }
+.outer { width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden; border-radius: 6px; }
+.stage { width: 1920px; height: 1080px; position: absolute; transform-origin: top left; background: #2b2b2b; color: #222; }
+#menu { position: absolute; left: 360px; top: 160px; width: 1200px; height: 760px; background: #d9d9d9; border-radius: 6px; display: flex; flex-direction: column; }
+.hdr { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 2px solid #888; font-size: 18px; }
+.hdr b { font-size: 26px; }
+button { font: bold 17px Arial; background: #f2f2f2; border: 2px solid #555; color: #222; border-radius: 4px; padding: 7px 14px; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+.view { background: #222; color: #fff; padding: 9px 20px; font-size: 18px; font-weight: bold; }
+.tabs { display: flex; gap: 8px; padding: 10px 20px 0; border-bottom: 2px solid #888; }
+.tabs button { border-bottom: none; border-radius: 6px 6px 0 0; background: #c4c4c4; }
+.tabs button.on { background: #f2f2f2; box-shadow: inset 0 -5px 0 #222; }
+.tools { display: flex; gap: 10px; padding: 12px 20px; align-items: center; font-size: 16px; }
+.tools input { flex: 1; font-size: 18px; padding: 8px; border: 2px solid #555; border-radius: 4px; }
+.tools select { font-size: 16px; padding: 7px; max-width: 220px; }
+.body { flex: 1; overflow-y: auto; padding: 0 20px 10px; }
+.row { display: grid; grid-template-columns: 52px minmax(0,1fr) 470px 110px; gap: 14px; align-items: center; height: 68px; background: #f2f2f2; border: 2px solid #999; margin-bottom: 6px; padding: 0 12px; box-sizing: border-box; }
+.row.off .ico, .row.off .nm { opacity: .5; }
+.ico { width: 52px; height: 52px; border: 2px dashed #999; display: flex; align-items: center; justify-content: center; font-size: 10px; text-align: center; box-sizing: border-box; overflow: hidden; }
+.ico.miss { border-style: solid; background: #ccc; font-weight: bold; }
+.nm div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nm .n { font-weight: bold; font-size: 19px; } .nm .s { font-size: 16px; color: #555; }
+.tiers { display: flex; gap: 6px; }
+.tiers button { font-size: 15px; padding: 6px 8px; flex: 1; }
+.tiers button.sel { box-shadow: inset 0 -5px 0 #111; }
+.tbox { display: inline-block; font-weight: bold; font-size: 15px; padding: 4px 10px; border-radius: 3px; }
+.t1 { border-color: var(--t1); } .t2 { border-color: var(--t2); } .t3 { border-color: var(--t3); } .t4 { border-color: var(--t4); }
+.bg1 { background: var(--t1) !important; } .bg2 { background: var(--t2) !important; } .bg3 { background: var(--t3) !important; } .bg4 { background: var(--t4) !important; }
+.sw { width: 106px; border-radius: 20px; display: flex; align-items: center; gap: 8px; padding: 4px 6px; justify-content: space-between; }
+.sw i { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #222; box-sizing: border-box; }
+.sw.on { background: #222; color: #fff; } .sw.on i { background: #fff; border-color: #fff; }
+.word { font-weight: bold; font-size: 18px; text-align: center; }
+.warn { margin: 0 20px 8px; border: 3px solid #000; padding: 8px 12px; font-weight: bold; font-size: 17px; }
+.warn:before { content: "!  "; font-size: 20px; }
+.foot { height: 56px; border-top: 2px solid #888; display: flex; align-items: center; gap: 14px; padding: 0 20px; font-size: 17px; }
+.foot .sp { flex: 1; }
+.link { text-decoration: underline; cursor: pointer; font-weight: bold; }
+.center { text-align: center; padding: 90px 20px; font-size: 24px; font-weight: bold; }
+.center button { margin-top: 20px; }
+.load { width: 420px; height: 14px; margin: 24px auto; background: linear-gradient(90deg,#555 45%,#bbb 45%); }
+.info { border: 2px dashed #666; padding: 18px; font-size: 18px; margin-top: 8px; }
+.grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; padding-top: 4px; }
+.tile { height: 200px; background: #f2f2f2; border: 2px solid #999; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; box-sizing: border-box; text-align: center; font-size: 17px; position: relative; }
+.tile .pi { flex: 1; width: 100%; border: 2px dashed #aaa; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.tile b { height: 40px; overflow: hidden; line-height: 20px; }
+.tile small { color: #555; font-size: 14px; }
+.tile button { font-size: 14px; padding: 3px 10px; }
+.new { position: absolute; top: 4px; left: 4px; background: #000; color: #fff; font-size: 13px; font-weight: bold; padding: 2px 6px; }
+#aim { position: absolute; left: 610px; top: 600px; width: 700px; background: #d9d9d9; border-radius: 6px; text-align: center; padding: 12px; font-size: 20px; }
+#prop { position: absolute; left: 890px; top: 450px; width: 140px; height: 130px; border: 5px solid #fff; display: flex; align-items: center; justify-content: center; color: #fff; }
+.cross { position: absolute; left: 950px; top: 520px; color: #fff; font-size: 34px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="bar">
+	<span>You</span><button id="vAdmin" class="on">Admin</button><button id="vPlayer">Player (view only)</button>
+	<span>State</span><button data-st="ok" class="st on">Normal (with addons)</button><button data-st="nows" class="st">No Workshop addons</button><button data-st="load" class="st">Loading</button><button data-st="noans" class="st">No answer</button><button id="vFew">Only 3 items on</button><button id="vOpen">F4 (open / close)</button>
+</div>
+<div class="outer"><div class="stage" id="stage">
+	<div class="cross">+</div>
+	<div id="prop" class="hidden">prop (outlined)</div>
+	<div id="aim" class="hidden"><b>Aim at a prop</b> · Wood barrel · Medium<br><button id="aAdd">Left click: add</button> <button id="aCancel">Right click: cancel</button></div>
+	<div id="menu"></div>
+</div></div>
+<script>
+(function () {
+	var T = ["", "Common", "Rare", "Epic", "Legendary"];
+	var KINDS = ["All kinds", "Weapons", "Ammo & health", "Turrets & NPCs", "Placeables & entities", "Vehicles"];
+	var s = { admin: true, st: "ok", tab: "items", q: "", kind: 0, show: "All shows", page: 1, open: true, broken: false, confirm: -1 };
+	var items = [], props = [];
+	function add(name, k, tier, on, src, noicon) { items.push({ name: name, kind: k, tier: tier, on: on, src: src, noicon: noicon }); }
+	[["SMG ammo pack",2,1],["SMG",1,1],["Shotgun",1,1],["Health kit",2,1],["Suit battery",2,1],["Grenade",1,1],[".357 Magnum",1,2],["Crossbow",1,2],["Pulse rifle (AR2)",1,2],["SLAM mine",1,2],["Health charger",4,2],["RPG launcher",1,3],["Floor turret",3,3],["Suit charger",4,3],["Ammo crate (SMG)",4,3],["Rebel guard",3,4],["Combine floor turret",3,4],["RPG + 6 rockets",1,4]].forEach(function (b) { add(b[0], b[1], b[2], true, "Base game"); });
+	for (var i = 1; i <= 222; i++) {
+		var k = [1,1,1,4,5][i % 5];
+		add(i === 1 ? "Experimental Tactical Plasma Annihilator Mk IV (Deluxe Remastered Edition)" : ["", "Weapon", "", "", "Entity", "Vehicle"][k] + " " + i, k, 1, false, i < 120 ? "Example Weapon Pack" : "Example Vehicles And Entities Collection With A Very Long Addon Name", i % 4 === 0);
+	}
+	["Crate (small)","Crate (large)","Pallet","Board","Panel","Wall","Fence (short)","Fence (long)","Barricade","Door"].forEach(function (n) { props.push({ name: n, size: "Medium" }); });
+	function $(id) { return document.getElementById(id); }
+	function list() { return s.st === "nows" ? items.filter(function (i) { return i.src === "Base game"; }) : items; }
+	function filtered() {
+		var q = s.q.toLowerCase();
+		return list().filter(function (i) { return (!q || (i.name + " " + i.src).toLowerCase().indexOf(q) >= 0) && (!s.kind || i.kind === s.kind) && (s.show === "All shows" || (s.show === "On only") === i.on); });
+	}
+	function row(i) {
+		var idx = items.indexOf(i);
+		var tiers = s.admin ? '<div class="tiers">' + [1,2,3,4].map(function (t) { return '<button data-tier="' + idx + ':' + t + '" class="t' + t + (i.tier === t ? " sel bg" + t : "") + '">' + T[t] + "</button>"; }).join("") + "</div>" : '<div><span class="tbox bg' + i.tier + '">' + T[i.tier].toUpperCase() + "</span></div>";
+		var sw = s.admin ? '<button class="sw' + (i.on ? " on" : "") + '" data-sw="' + idx + '">' + (i.on ? "<span>ON</span><i></i>" : "<i></i><span>OFF</span>") + "</button>" : '<div class="word">' + (i.on ? "ON" : "OFF") + "</div>";
+		return '<div class="row' + (i.on ? "" : " off") + '"><div class="ico' + (i.noicon ? " miss" : "") + '">' + (i.noicon ? KINDS[i.kind].split(" ")[0].toUpperCase() : "icon") + '</div><div class="nm" title="' + i.name + '"><div class="n">' + i.name + '</div><div class="s">' + KINDS[i.kind] + " · " + i.src + "</div></div>" + tiers + sw + "</div>";
+	}
+	function render() {
+		var m = $("menu"); m.classList.toggle("hidden", !s.open);
+		var on = list().filter(function (i) { return i.on; });
+		var h = '<div class="hdr"><b>ITEM MENU</b><span>Changes count from the next prep</span><button id="x">X</button></div>';
+		if (!s.admin) h += '<div class="view">VIEW ONLY · only admins can change this</div>';
+		h += '<div class="tabs"><button data-tab="items" class="' + (s.tab === "items" ? "on" : "") + '">ITEMS ' + on.length + ' on</button><button data-tab="props" class="' + (s.tab === "props" ? "on" : "") + '">PROPS ' + props.length + "</button></div>";
+		if (s.st === "load") h += '<div class="body"><div class="center">Loading item list…<div class="load"></div></div></div>';
+		else if (s.st === "noans") h += '<div class="body"><div class="center">The server didn\'t answer<br><button id="retry">Try again</button></div></div>';
+		else if (s.tab === "items") {
+			var f = filtered(), pages = Math.max(1, Math.ceil(f.length / 30)); s.page = Math.min(s.page, pages);
+			h += '<div class="tools"><input id="q" placeholder="Search name, class or addon" value="' + s.q.replace(/"/g, "&quot;") + '"><select id="kind">' + KINDS.map(function (k, n) { return "<option" + (n === s.kind ? " selected" : "") + ">" + k + "</option>"; }).join("") + '</select><select id="show">' + ["All shows","On only","Off only"].map(function (k) { return "<option" + (k === s.show ? " selected" : "") + ">" + k.replace("All shows", "All shows") + "</option>"; }).join("") + "</select>" + (s.admin ? '<button data-bulk="1">All shown on</button><button data-bulk="0">off</button>' : "") + "</div>";
+			h += '<div class="body">';
+			if (s.broken) h += '<div class="info"><b>Skipped (read only)</b><br>weapon_example_broken · Example Weapon Pack · no model<br>ent_example_admin · Example Weapon Pack · admin only<br>veh_example · Example Vehicles · script missing</div>';
+			if (!f.length) h += '<div class="center">No items match “' + s.q.replace(/</g, "&lt;") + '”<br><button id="clear">Clear search and filters</button></div>';
+			else h += f.slice((s.page - 1) * 30, s.page * 30).map(row).join("");
+			if (s.st === "nows") h += '<div class="info"><b>No Workshop items found.</b> Subscribe to weapon, entity or vehicle addons and restart the game.</div>';
+			h += "</div>";
+			if (on.length === 0) h += '<div class="warn">No items are on. Nobody gets cards.</div>';
+			else if (on.length < 5) h += '<div class="warn">Only ' + on.length + " items are on. Each prep deals 5 different ones: players will get fewer cards.</div>";
+			var c = [1,2,3,4].map(function (t) { return on.filter(function (i) { return i.tier === t; }).length; });
+			var none = c.map(function (n, k) { return n ? null : T[k + 1]; }).filter(Boolean);
+			if (on.length >= 5 && none.length) h += '<div class="warn">No ' + none.join(" / ") + " items are on: those rolls use another rarity.</div>";
+			h += '<div class="foot"><span><b>' + on.length + " on</b> of " + list().length + " · " + c.map(function (n, k) { return T[k + 1] + " " + n; }).join(" · ") + '</span><span class="sp"></span>' + (s.st === "ok" ? '<span class="link" id="brk">3 broken items skipped</span>' : "") + '<button data-page="-1"' + (s.page === 1 ? " disabled" : "") + ">‹ Prev</button><span>Page " + s.page + " / " + pages + '</span><button data-page="1"' + (s.page === pages ? " disabled" : "") + ">Next ›</button></div>";
+		} else {
+			h += '<div class="tools"><b style="flex:1;font-size:19px">' + props.length + " / 30 props</b>" + (s.admin ? '<button id="addp"' + (props.length >= 30 ? " disabled" : "") + ">Add the prop you're looking at</button>" : "") + '</div><div class="body">';
+			if (!props.length) h += '<div class="center">No building props.</div>';
+			h += '<div class="grid">' + props.map(function (p, n) { return '<div class="tile">' + (p.isNew ? '<span class="new">NEW</span>' : "") + '<div class="pi">icon</div><b>' + p.name + "</b><small>" + p.size + "</small>" + (!s.admin ? "" : s.confirm === n ? '<div>Remove? <button data-yes="' + n + '">Yes</button> <button data-no="1">No</button></div>' : '<button data-rm="' + n + '">Remove</button>') + "</div>"; }).join("") + '</div></div><div class="foot">This is the list on the build menu\'s WOOD tab. Props already built stay.</div>';
+		}
+		m.innerHTML = h;
+		var q = $("q");
+		if (q) {
+			q.oninput = function () { s.q = q.value; s.page = 1; var p = q.selectionStart; render(); $("q").focus(); $("q").setSelectionRange(p, p); };
+			$("kind").onchange = function () { s.kind = this.selectedIndex; s.page = 1; render(); };
+			$("show").onchange = function () { s.show = this.value; s.page = 1; render(); };
+		}
+	}
+	function aim(on) { $("aim").classList.toggle("hidden", !on); $("prop").classList.toggle("hidden", !on); s.open = !on; render(); }
+	$("menu").addEventListener("click", function (e) {
+		var b = e.target.closest("button, .link"); if (!b) return;
+		var d = b.dataset;
+		if (b.id === "x") s.open = false;
+		else if (d.tab) s.tab = d.tab;
+		else if (d.sw) items[d.sw].on = !items[d.sw].on;
+		else if (d.tier) { var p = d.tier.split(":"); items[p[0]].tier = +p[1]; }
+		else if (d.page) s.page += +d.page;
+		else if (d.bulk) { var f = filtered(); if (f.length <= 20 || confirm("Change " + f.length + " items?")) f.forEach(function (i) { i.on = d.bulk === "1"; }); }
+		else if (b.id === "clear") { s.q = ""; s.kind = 0; s.show = "All shows"; }
+		else if (b.id === "brk") s.broken = !s.broken;
+		else if (b.id === "retry") s.st = "ok";
+		else if (d.rm) s.confirm = +d.rm;
+		else if (d.yes) { props.splice(+d.yes, 1); s.confirm = -1; }
+		else if (d.no) s.confirm = -1;
+		else if (b.id === "addp") return aim(true);
+		render();
+	});
+	$("aAdd").onclick = function () { props.forEach(function (p) { p.isNew = false; }); props.push({ name: "Wood barrel " + props.length, size: "Medium", isNew: true }); aim(false); };
+	$("aCancel").onclick = function () { aim(false); };
+	$("vAdmin").onclick = $("vPlayer").onclick = function () { s.admin = this.id === "vAdmin"; $("vAdmin").classList.toggle("on", s.admin); $("vPlayer").classList.toggle("on", !s.admin); s.open = true; render(); };
+	Array.prototype.forEach.call(document.querySelectorAll(".st"), function (b) { b.onclick = function () { Array.prototype.forEach.call(document.querySelectorAll(".st"), function (o) { o.classList.toggle("on", o === b); }); s.st = b.dataset.st; s.page = 1; s.open = true; render(); }; });
+	$("vFew").onclick = function () { items.forEach(function (i, n) { i.on = n < 3; }); s.tab = "items"; s.open = true; render(); };
+	$("vOpen").onclick = function () { $("aim").classList.add("hidden"); $("prop").classList.add("hidden"); s.open = !s.open; render(); };
+	function fit() { var o = document.querySelector(".outer"); $("stage").style.transform = "scale(" + o.clientWidth / 1920 + ")"; }
+	window.addEventListener("resize", fit); fit(); render();
+})();
+</script>
+</body>
+</html>

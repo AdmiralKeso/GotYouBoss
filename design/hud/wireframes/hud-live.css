@@ -1,0 +1,68 @@
+/* Live HUD wireframe. Fixed grey palette on purpose: it's a low-fi wireframe, not a styled mockup. Everything scoped to #hudLive. */
+#hudLive { font-family: Arial, Helvetica, sans-serif; color: #ddd; background: #1a1a1a; padding: 12px; border-radius: 6px; }
+#hudLive .panel { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; margin-bottom: 10px; }
+#hudLive .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#hudLive .lbl { color: #999; }
+#hudLive button { background: #3a3a3a; color: #eee; border: 1px solid #666; padding: 6px 9px; font: 13px Arial, sans-serif; cursor: pointer; border-radius: 3px; min-height: 32px; }
+#hudLive button:hover { background: #4a4a4a; }
+#hudLive button.on { background: #ddd; color: #111; }
+
+#hudLive .stage-outer { width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+#hudLive .stage { width: 1920px; height: 1080px; position: absolute; top: 0; left: 0; transform-origin: top left; background: #2b2b2b;
+	background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+	background-size: 96px 108px; }
+
+#hudLive .el { position: absolute; border: 2px solid #888; background: #d9d9d9; color: #222; box-sizing: border-box; padding: 10px 12px; font-size: 20px; transition: opacity .3s; }
+#hudLive .el.off { opacity: 0; pointer-events: none; animation: none !important; }
+#hudLive .num { position: absolute; top: -14px; left: -14px; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #000;
+	font: bold 16px/28px Arial, sans-serif; text-align: center; border: 2px solid #000; z-index: 2; }
+#hudLive .hideNums .num { display: none; }
+#hudLive .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#hudLive .t { font-weight: bold; }
+#hudLive .muted { color: #666; font-size: 16px; }
+
+#hudLive .bar { height: 22px; border: 2px solid #555; background: #fff; margin-top: 8px; position: relative; overflow: hidden; }
+#hudLive .bar .chunk { position: absolute; top: 0; bottom: 0; left: 0; background: #ccc; transition: width .6s .5s; }
+#hudLive .bar .fill { position: absolute; top: 0; bottom: 0; left: 0; background: #777; transition: width .15s; }
+
+/* Slot badge: the player's identity (number carries it, colour comes at the styling stage) */
+#hudLive .badge { display: inline-block; min-width: 26px; height: 26px; border: 2px solid #222; border-radius: 4px; text-align: center; font: bold 16px/22px Arial, sans-serif; margin-right: 8px; background: #fff; color: #222; box-sizing: border-box; vertical-align: middle; }
+
+/* Compact enemy row: badge | name | bar | % */
+#hudLive .erow { display: grid; grid-template-columns: auto minmax(0, 1fr) 96px 70px; align-items: center; gap: 0 8px; padding: 0 10px; font-size: 18px; }
+#hudLive .erow .badge { margin-right: 0; }
+#hudLive .erow .ename { font-weight: bold; white-space: nowrap; overflow: hidden; }
+#hudLive .erow .bar { margin-top: 0; height: 14px; }
+#hudLive .erow .epct { font-weight: bold; text-align: right; white-space: nowrap; }
+#hudLive .lowtag { position: absolute; right: 200px; top: -9px; font-size: 12px; background: #000; color: #fff; padding: 1px 5px; visibility: hidden; }
+
+/* Under attack: heavy black outline + tag, deliberately no colour at wireframe stage. Alpha pulse only (GMod-reproducible). */
+#hudLive #own.attack { border: 6px solid #000; animation: hlPulse .5s infinite alternate; }
+@keyframes hlPulse { to { opacity: .75; } }
+#hudLive .atk { display: none; background: #000; color: #fff; font-size: 15px; padding: 2px 6px; margin-left: 6px; }
+#hudLive #own.attack .atk { display: inline-block; }
+#hudLive .crit { display: none; border: 2px solid #000; font-size: 15px; padding: 0 6px; margin-left: 6px; }
+#hudLive #own.critical .crit { display: inline-block; }
+#hudLive .enemy.dead { opacity: .5; }
+#hudLive .enemy.dead .ename { text-decoration: line-through; }
+#hudLive .enemy.hit { border: 4px solid #000; }
+
+#hudLive #feed { background: transparent; border: none; padding: 0; color: #eee; font-size: 18px; }
+#hudLive #feed .line { background: rgba(217,217,217,.85); color: #222; padding: 6px 10px; margin-bottom: 6px; }
+#hudLive #banner { text-align: center; font-size: 40px; font-weight: bold; padding: 20px; }
+#hudLive #banner .muted { font-size: 20px; font-weight: normal; display: block; margin-top: 6px; }
+#hudLive #prompt { text-align: center; }
+#hudLive .chip { border: 2px solid #222; padding: 0 6px; font-size: 16px; margin-left: 8px; }
+#hudLive #arrow { text-align: center; font-weight: bold; animation: hlPulse .5s infinite alternate; }
+#hudLive #status { text-align: center; }
+#hudLive #hint { background: transparent; border: 2px dashed #999; color: #ddd; text-align: center; font-size: 18px; }
+
+#hudLive .notours { position: absolute; border: 2px dashed #555; color: #777; font-size: 18px; padding: 10px; box-sizing: border-box;
+	background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(255,255,255,.05) 12px 24px); }
+#hudLive .crosshair { position: absolute; left: 950px; top: 530px; width: 20px; height: 20px; }
+#hudLive .crosshair:before, #hudLive .crosshair:after { content: ""; position: absolute; background: #aaa; }
+#hudLive .crosshair:before { left: 9px; top: 0; width: 2px; height: 20px; }
+#hudLive .crosshair:after { top: 9px; left: 0; height: 2px; width: 20px; }
+#hudLive .crate { position: absolute; left: 920px; top: 470px; width: 80px; height: 60px; border: 2px dashed #777; color: #888; font-size: 14px; text-align: center; line-height: 56px; }
+#hudLive .log { font-size: 13px; color: #aaa; margin-top: 8px; min-height: 18px; }
+@media (prefers-reduced-motion: reduce) { #hudLive #own.attack, #hudLive #arrow { animation: none; } }
